@@ -33,14 +33,14 @@ jobs:
     - name: Test with pytest
       run: pytest -v
 
-      #5 Construir la imagen 
+    # 5. Construir la imagen
     - name: Construir imagen de docker
-      run: docker build -t ghcr.io/lionarsh/tendencias_4toa:1.0.0 .
+      run: docker build -t ghcr.io/lionarsh/tendencias-4toa-app:1.0.0 .
 
-      #6. Login a GitHub se debe crear la variable o secret  GHCR_PATH
+      # 6. Login a GitHub Container Registry
     - name: Login to GitHub registry
       run: echo "${{ secrets.GHCR_PATH }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-      
-      #7. Publicar la imagen creada
+
+      # 7. Publicar la imagen creada
     - name: Publicar la imagen
-      run: docker push ghcr.io/lionarsh/tendencias_4toa:1.0.0
+      run: docker push ghcr.io/lionarsh/tendencias-4toa-app:1.0.0
