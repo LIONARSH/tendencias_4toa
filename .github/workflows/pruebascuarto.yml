@@ -35,7 +35,7 @@ jobs:
 
       #5 Construir la imagen 
     - name: Construir imagen de docker
-      run: docker build -t ghcr.io/lionarsh/tendecias_4toa:1.0.0
+      run: docker build -t ghcr.io/lionarsh/tendecias_4toa:1.0.0 .
 
       #6. Login a GitHub se debe crear la variable o secret  GHCR_PATH
     - name: Login to GitHub registry
